@@ -1,0 +1,9 @@
+{% extends 'gestion/base.html' %}
+{% block contenu %}
+<h2>{{ titre }}</h2>
+<form method="post">{% csrf_token %}
+  {{ form.as_p }}
+  <button type="submit">Enregistrer</button>
+  <a href="javascript:history.back()">Annuler</a>
+</form>
+{% endblock %}

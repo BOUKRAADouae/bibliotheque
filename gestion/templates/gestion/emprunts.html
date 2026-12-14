@@ -1,0 +1,24 @@
+{% extends 'gestion/base.html' %}
+{% block contenu %}
+<h2>Emprunts</h2>
+<p class="no-print">
+  <a href="{% url 'emprunt_nouveau' %}">+ Nouvel emprunt</a> |
+  <a href="{% url 'emprunts' %}">Tous</a> |
+  <a href="?en_cours=1">En cours</a> |
+  <button type="button" onclick="window.print()">Imprimer / Export PDF</button>
+</p>
+<table>
+  <tr><th>Livre</th><th>Adhérent</th><th>Emprunté le</th><th>Retour prévu</th><th>Retour réel</th><th>Pénalité</th><th class="no-print"></th></tr>
+  {% for e in object_list %}
+  <tr>
+    <td>{{ e.livre }}</td><td>{{ e.adherent }}</td><td>{{ e.date_emprunt }}</td><td>{{ e.date_retour_prevue }}</td>
+    <td>{{ e.date_retour_reelle|default:"-" }}</td><td>{{ e.penalite }} DH</td>
+    <td class="no-print">
+      {% if not e.date_retour_reelle %}
+      <form method="post" action="{% url 'retour' e.pk %}">{% csrf_token %}<button type="submit">Enregistrer le retour</button></form>
+      {% endif %}
+    </td>
+  </tr>
+  {% empty %}<tr><td colspan="7">Aucun emprunt.</td></tr>{% endfor %}
+</table>
+{% endblock %}

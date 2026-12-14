@@ -1,0 +1,9 @@
+{% extends 'gestion/base.html' %}
+{% block contenu %}
+<h2>Supprimer</h2>
+<p>Voulez-vous vraiment supprimer « {{ object }} » ?</p>
+<form method="post">{% csrf_token %}
+  <button type="submit">Oui, supprimer</button>
+  <a href="javascript:history.back()">Annuler</a>
+</form>
+{% endblock %}

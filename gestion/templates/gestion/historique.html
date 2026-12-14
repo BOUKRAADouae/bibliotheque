@@ -1,0 +1,11 @@
+{% extends 'gestion/base.html' %}
+{% block contenu %}
+<h2>Historique de {{ adherent }}</h2>
+<table>
+  <tr><th>Livre</th><th>Emprunté le</th><th>Retour prévu</th><th>Retour réel</th><th>Pénalité</th></tr>
+  {% for e in emprunts %}
+  <tr><td>{{ e.livre }}</td><td>{{ e.date_emprunt }}</td><td>{{ e.date_retour_prevue }}</td>
+      <td>{{ e.date_retour_reelle|default:"Pas encore rendu" }}</td><td>{{ e.penalite }} DH</td></tr>
+  {% empty %}<tr><td colspan="5">Aucun emprunt.</td></tr>{% endfor %}
+</table>
+{% endblock %}

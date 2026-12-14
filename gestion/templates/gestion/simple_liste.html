@@ -1,0 +1,9 @@
+{% extends 'gestion/base.html' %}
+{% block contenu %}
+<h2>{{ titre }}</h2>
+<p><a href="{% url ajout %}">+ Ajouter</a></p>
+<table>
+  {% for o in object_list %}<tr><td>{{ o }}</td><td><a href="{% url suppr o.pk %}">Supprimer</a></td></tr>
+  {% empty %}<tr><td>Aucun élément.</td></tr>{% endfor %}
+</table>
+{% endblock %}

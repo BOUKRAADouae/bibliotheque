@@ -1,0 +1,23 @@
+{% extends 'gestion/base.html' %}
+{% block contenu %}
+{% if user.is_staff %}
+<h2>Tableau de bord</h2>
+<p>Livres : {{ nb_livres }} | Adhérents : {{ nb_adherents }} | Emprunts en cours : {{ nb_en_cours }}</p>
+<h3>Livres les plus empruntés</h3>
+<table>
+  <tr><th>Livre</th><th>Nombre d'emprunts</th></tr>
+  {% for l in top %}<tr><td>{{ l.titre }}</td><td>{{ l.n }}</td></tr>
+  {% empty %}<tr><td colspan="2">Aucun emprunt pour le moment.</td></tr>{% endfor %}
+</table>
+<h3>Emprunts en retard</h3>
+<table>
+  <tr><th>Livre</th><th>Adhérent</th><th>Retour prévu</th><th>Jours de retard</th><th>Pénalité</th></tr>
+  {% for e in retards %}<tr><td>{{ e.livre }}</td><td>{{ e.adherent }}</td><td>{{ e.date_retour_prevue }}</td><td>{{ e.jours_retard }}</td><td>{{ e.penalite }} DH</td></tr>
+  {% empty %}<tr><td colspan="5">Aucun retard.</td></tr>{% endfor %}
+</table>
+{% else %}
+<h2>Bienvenue</h2>
+<p>Vous pouvez chercher des livres, en réserver un s'il est indisponible, et consulter votre historique.</p>
+{% if adherent %}<p><a href="{% url 'historique' adherent.pk %}">Mon historique d'emprunts</a></p>{% endif %}
+{% endif %}
+{% endblock %}

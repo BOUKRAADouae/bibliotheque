@@ -1,0 +1,26 @@
+{% extends 'gestion/base.html' %}
+{% block contenu %}
+<h2>Livres</h2>
+<form method="get">
+  <input type="text" name="q" value="{{ q }}" placeholder="Titre, auteur ou catégorie">
+  <button type="submit">Rechercher</button>
+</form>
+{% if user.is_staff %}<p><a href="{% url 'livre_ajouter' %}">+ Ajouter un livre</a></p>{% endif %}
+<table>
+  <tr><th>Titre</th><th>Auteur</th><th>Catégorie</th><th>Disponibles</th><th></th></tr>
+  {% for l in livres %}
+  <tr>
+    <td>{{ l.titre }}</td><td>{{ l.auteur }}</td><td>{{ l.categorie }}</td>
+    <td>{{ l.disponibles }} / {{ l.exemplaires }}</td>
+    <td>
+      {% if user.is_staff %}
+        <a href="{% url 'livre_modifier' l.pk %}">Modifier</a>
+        <a href="{% url 'livre_supprimer' l.pk %}">Supprimer</a>
+      {% elif not l.disponible %}
+        <form method="post" action="{% url 'reserver' l.pk %}">{% csrf_token %}<button type="submit">Réserver</button></form>
+      {% endif %}
+    </td>
+  </tr>
+  {% empty %}<tr><td colspan="5">Aucun livre.</td></tr>{% endfor %}
+</table>
+{% endblock %}
